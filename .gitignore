@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.db-shm
+*.db-wal
+private_storage/
+
+# Node / Next.js / Expo
+node_modules/
+.next/
+dist/
+.expo/
+
+# Secrets & Environment
+.env
+.env.local
+*.pem
+*.key
+
+# Testing & logs
+.pytest_cache/
+playwright-report/
+test-results/
+*.log

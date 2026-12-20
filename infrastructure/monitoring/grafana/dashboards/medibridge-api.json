@@ -1,0 +1,24 @@
+{
+  "title": "MediBridge API Health & Latency",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total HTTP Requests",
+      "targets": [{ "expr": "sum(medibridge_http_requests_total)" }]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Request Rate by Status",
+      "targets": [{ "expr": "sum by (status) (rate(medibridge_http_requests_total[5m]))" }]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "API Latency p95 (seconds)",
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(medibridge_http_request_duration_seconds_bucket[5m])) by (le))" }]
+    }
+  ]
+}

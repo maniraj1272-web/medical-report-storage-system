@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Medical Report Storage System",
+    "slug": "medibridge",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "medibridge",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.medibridge.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Scan medical reports and prescriptions securely into your private vault."
+      }
+    },
+    "android": {
+      "package": "in.medibridge.app",
+      "permissions": ["CAMERA"]
+    },
+    "plugins": ["expo-router", "expo-secure-store", "expo-camera", "expo-notifications"]
+  }
+}

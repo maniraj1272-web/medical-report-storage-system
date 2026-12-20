@@ -1,0 +1,90 @@
+# Production Docker Compose Overlay
+# Usage:
+#   python scripts/generate_prod_env.py
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# Supply valid TLS certificates at ./infrastructure/nginx/certs/{fullchain,privkey}.pem before exposing ports 80/443.
+
+services:
+  postgres:
+    restart: unless-stopped
+
+  redis:
+    restart: unless-stopped
+
+  minio:
+    restart: unless-stopped
+    ports: []  # Do not expose MinIO console publicly in production
+
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    volumes:
+      - clamav_db:/var/lib/clamav
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  api:
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4"
+    environment:
+      APP_ENV: production
+      DEMO_MODE: "false"
+      ENCRYPT_STORED_FILES: "true"
+      STORAGE_BACKEND: s3
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: "3310"
+      REQUIRE_CLAMAV: "true"
+      ENABLE_IN_PROCESS_WORKER_FALLBACK: "false"
+    ports: []  # Served strictly through TLS Nginx
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      clamav:
+        condition: service_healthy
+
+  worker:
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      APP_ENV: production
+      ENCRYPT_STORED_FILES: "true"
+      CLAMAV_HOST: clamav
+      REQUIRE_CLAMAV: "true"
+
+  beat:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    command: celery -A services.worker.app.celery_app beat --loglevel=info
+    depends_on:
+      - redis
+      - postgres
+
+  web:
+    restart: unless-stopped
+    ports: []  # Served strictly through TLS Nginx
+
+  nginx:
+    restart: unless-stopped
+    volumes:
+      - ./infrastructure/nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./infrastructure/nginx/certs:/etc/nginx/certs:ro
+    ports:
+      - "80:80"
+      - "443:443"
+
+volumes:
+  clamav_db:
