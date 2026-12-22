@@ -37,11 +37,20 @@ export async function apiFetch<T = any>(path: string, init: RequestInit = {}): P
 
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
-    try {
-      const data = await res.json();
-      detail = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data);
-    } catch {
-      detail = (await res.text()) || detail;
+    const rawText = await res.text().catch(() => "");
+    if (rawText) {
+      try {
+        const data = JSON.parse(rawText);
+        detail = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data);
+      } catch {
+        // Non-JSON response (typically HTML 404/500/502 when backend API origin is not configured or waking up)
+        if (res.status === 502 || res.status === 504 || res.status === 500 || res.status === 404) {
+          detail =
+            `Backend API unreachable (HTTP ${res.status}). On Vercel, verify INTERNAL_API_ORIGIN points to your live Render backend URL (e.g. https://medical-report-storage-api.onrender.com) and redeploy.`;
+        } else {
+          detail = rawText.slice(0, 180);
+        }
+      }
     }
     throw new Error(detail);
   }

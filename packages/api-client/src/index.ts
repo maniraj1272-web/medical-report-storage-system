@@ -40,10 +40,13 @@ export function createApiClient(options: ApiClientOptions) {
 
     if (!res.ok) {
       let body: unknown = null;
-      try {
-        body = await res.json();
-      } catch {
-        body = await res.text();
+      const rawText = await res.text().catch(() => "");
+      if (rawText) {
+        try {
+          body = JSON.parse(rawText);
+        } catch {
+          body = rawText.slice(0, 180);
+        }
       }
       const message =
         typeof body === "object" && body && "detail" in body
