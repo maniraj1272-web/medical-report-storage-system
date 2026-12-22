@@ -46,6 +46,16 @@ class Settings(BaseSettings):
     # Database
     DATABASE_URL: str = f"sqlite:///{(Path(__file__).resolve().parents[2] / 'medibridge_dev.db').as_posix()}"
 
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def normalize_database_url(cls, v: str) -> str:
+        if isinstance(v, str):
+            if v.startswith("postgres://"):
+                return "postgresql+psycopg://" + v[len("postgres://") :]
+            if v.startswith("postgresql://"):
+                return "postgresql+psycopg://" + v[len("postgresql://") :]
+        return v
+
     # Redis & Celery
     REDIS_URL: str = ""
     CELERY_BROKER_URL: str = ""
