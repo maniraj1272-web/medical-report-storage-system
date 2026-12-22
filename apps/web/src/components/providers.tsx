@@ -97,7 +97,18 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   const setLocale = (loc: Locale) => {
     setLocaleState(loc);
-    if (typeof window !== "undefined") window.localStorage.setItem("mb_locale", loc);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("mb_locale", loc);
+      document.documentElement.lang = loc;
+    }
+    if (getStoredToken()) {
+      apiFetch("/auth/me/language", {
+        method: "PATCH",
+        body: JSON.stringify({ preferred_language: loc }),
+      }).catch(() => {
+        // Ignore non-fatal sync error when offline
+      });
+    }
   };
 
   const toggleDarkMode = () => {

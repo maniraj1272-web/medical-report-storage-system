@@ -85,7 +85,7 @@ export default function AnalyticsPage() {
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="text-lg font-bold">{active.test_name} ({active.unit})</h2>
-                    <p className="text-xs text-slate-500">Laboratory Reference Range: {active.reference_range_text || "Not specified"}</p>
+                    <p className="text-xs text-slate-500">{t("labRefRange")} {active.reference_range_text || "—"}</p>
                   </div>
                 </div>
                 <div className="h-72 w-full">
@@ -105,15 +105,15 @@ export default function AnalyticsPage() {
               </div>
 
               <div className="mb-card overflow-x-auto">
-                <h3 className="mb-3 text-sm font-bold">Side-by-Side Measurement Comparison</h3>
+                <h3 className="mb-3 text-sm font-bold">{t("sideBySideComparison")}</h3>
                 <table className="w-full text-left text-sm">
                   <thead className="border-b border-slate-100 text-xs text-slate-500 dark:border-slate-800">
                     <tr>
-                      <th className="py-2 pr-3">Date</th>
-                      <th className="py-2 pr-3">Value</th>
-                      <th className="py-2 pr-3">Reference Range</th>
-                      <th className="py-2 pr-3">Source Hospital / Lab</th>
-                      <th className="py-2">Origin / Status</th>
+                      <th className="py-2 pr-3">{t("colDate")}</th>
+                      <th className="py-2 pr-3">{t("colValue")}</th>
+                      <th className="py-2 pr-3">{t("colReference")}</th>
+                      <th className="py-2 pr-3">{t("colHospital")}</th>
+                      <th className="py-2">{t("colStatus")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -141,7 +141,7 @@ export default function AnalyticsPage() {
       {user?.role === "patient" && (
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <form onSubmit={logObservation} className="mb-card space-y-3">
-            <h3 className="text-sm font-bold">Log Self-Entered Health Measurement</h3>
+            <h3 className="text-sm font-bold">{t("logSelfEntered")}</h3>
             <p className="text-xs text-slate-500">Patient-entered readings are clearly labeled separately from lab-verified results.</p>
             <div className="grid gap-3 sm:grid-cols-3">
               <select
@@ -162,11 +162,11 @@ export default function AnalyticsPage() {
               <input required className="mb-input text-xs" placeholder="Unit" value={obsForm.unit} onChange={(e) => setObsForm({ ...obsForm, unit: e.target.value })} />
             </div>
             <input className="mb-input text-xs" placeholder="Optional note (e.g. Fasting morning reading)" value={obsForm.notes} onChange={(e) => setObsForm({ ...obsForm, notes: e.target.value })} />
-            <button type="submit" className="mb-btn-primary text-xs">Save Measurement</button>
+            <button type="submit" className="mb-btn-primary text-xs">{t("saveMeasurement")}</button>
           </form>
 
           <div className="mb-card">
-            <h3 className="mb-3 text-sm font-bold">Recent Patient-Entered Readings</h3>
+            <h3 className="mb-3 text-sm font-bold">{t("recentPatientReadings")}</h3>
             <div className="space-y-2 text-xs">
               {obsList.slice(0, 6).map((o) => (
                 <div key={o.id} className="flex items-center justify-between rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60">

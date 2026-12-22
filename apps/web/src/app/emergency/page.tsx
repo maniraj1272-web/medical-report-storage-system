@@ -63,9 +63,9 @@ export default function EmergencyPage() {
           <div className="mb-card border-rose-200 bg-gradient-to-br from-rose-50/70 via-white to-white dark:border-rose-900 dark:from-rose-950/30 dark:to-slate-900">
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-rose-600">Emergency Medical Card</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-rose-600">{t("emergencyCardTitle")}</div>
                 <h2 className="mt-1 text-2xl font-bold">{profile?.patient_name}</h2>
-                <div className="text-xs font-medium text-slate-500">Medical ID: {profile?.medical_id}</div>
+                <div className="text-xs font-medium text-slate-500">{t("medicalId")}: {profile?.medical_id}</div>
               </div>
               <div className="rounded-xl bg-rose-600 px-3 py-1.5 text-lg font-extrabold text-white">
                 {profile?.blood_group || "N/A"}
@@ -74,11 +74,11 @@ export default function EmergencyPage() {
 
             <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
               <div className="rounded-xl bg-white p-3 shadow-sm dark:bg-slate-800">
-                <div className="text-[11px] font-semibold uppercase text-rose-600">Allergies</div>
+                <div className="text-[11px] font-semibold uppercase text-rose-600">{t("allergies")}</div>
                 <div className="mt-1 font-medium">{(profile?.allergies || []).join(", ") || "None shared"}</div>
               </div>
               <div className="rounded-xl bg-white p-3 shadow-sm dark:bg-slate-800">
-                <div className="text-[11px] font-semibold uppercase text-slate-500">Emergency Contact</div>
+                <div className="text-[11px] font-semibold uppercase text-slate-500">{t("emergencyContact")}</div>
                 <div className="mt-1 font-medium">{profile?.emergency_contact_name || "Hidden"}</div>
                 <div className="text-xs text-slate-500">{profile?.emergency_contact_phone || ""}</div>
               </div>
@@ -107,13 +107,13 @@ export default function EmergencyPage() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button onClick={generateQr} className="mb-btn-primary py-1.5 text-xs">
-                    <RefreshCw className="h-3.5 w-3.5" /> Rotate / Generate QR
+                    <RefreshCw className="h-3.5 w-3.5" /> {t("rotateQr")}
                   </button>
                   <button onClick={revokeQr} className="mb-btn-secondary py-1.5 text-xs text-rose-600">
-                    <ShieldOff className="h-3.5 w-3.5" /> Revoke
+                    <ShieldOff className="h-3.5 w-3.5" /> {t("revoke")}
                   </button>
                   <button onClick={() => window.print()} className="mb-btn-secondary py-1.5 text-xs">
-                    <Printer className="h-3.5 w-3.5" /> Print Card
+                    <Printer className="h-3.5 w-3.5" /> {t("printCard")}
                   </button>
                 </div>
               </div>
@@ -123,8 +123,8 @@ export default function EmergencyPage() {
           {/* Privacy Controls & Access Logs */}
           <div className="space-y-6">
             <div className="mb-card">
-              <h3 className="mb-3 text-sm font-bold">Patient-Approved Emergency Fields</h3>
-              <p className="mb-3 text-xs text-slate-500">Your full medical history is NEVER exposed via a public QR code.</p>
+              <h3 className="mb-3 text-sm font-bold">{t("approvedFieldsTitle")}</h3>
+              <p className="mb-3 text-xs text-slate-500">{t("approvedFieldsSub")}</p>
               <div className="space-y-2.5 text-sm">
                 {[
                   ["show_blood_group", "Blood Group"],
@@ -147,7 +147,7 @@ export default function EmergencyPage() {
             </div>
 
             <div className="mb-card">
-              <h3 className="mb-3 text-sm font-bold">Emergency Access Audit History</h3>
+              <h3 className="mb-3 text-sm font-bold">{t("emergencyAuditTitle")}</h3>
               {(data?.recent_emergency_accesses || []).length === 0 ? (
                 <p className="text-xs text-slate-500">No emergency scans or break-glass events recorded.</p>
               ) : (

@@ -58,25 +58,27 @@ export default function PatientDashboardPage() {
   return (
     <AppShell title={t("dashboard")}>
       {/* Top Patient Identity Hero */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-teal-700 to-blue-700 p-6 text-white shadow-card">
-        <div>
+      <div className="relative mb-6 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-teal-600 to-blue-700 p-6 text-white shadow-xl shadow-teal-900/15 sm:p-7">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-16 left-1/3 h-40 w-40 rounded-full bg-cyan-300/15 blur-2xl" />
+        <div className="relative">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-teal-100">
-            <span className="rounded-full bg-white/15 px-2.5 py-0.5">Medical ID: {p.medical_id}</span>
+            <span className="rounded-full bg-white/15 px-2.5 py-0.5">{t("medicalId")}: {p.medical_id}</span>
             <span className="rounded-full bg-white/15 px-2.5 py-0.5">
-              Blood Group: {p.blood_group || "Not set"} ({formatVerificationLabel(p.blood_group_status)})
+              {t("bloodGroup")}: {p.blood_group || "—"} ({formatVerificationLabel(p.blood_group_status)})
             </span>
           </div>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight">Welcome, {p.full_name}</h2>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight">{t("welcome")}, {p.full_name}</h2>
           <p className="mt-1 text-sm text-teal-100">
-            Emergency Contact: {p.emergency_contact_name || "Not set"} {p.emergency_contact_phone ? `• ${p.emergency_contact_phone}` : ""}
+            {t("emergencyContact")}: {p.emergency_contact_name || "—"} {p.emergency_contact_phone ? `• ${p.emergency_contact_phone}` : ""}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="relative flex flex-wrap gap-2">
           <Link href="/records" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-teal-800 shadow-sm hover:bg-teal-50">
-            <Upload className="h-4 w-4" /> Upload Record
+            <Upload className="h-4 w-4" /> {t("uploadRecord")}
           </Link>
           <Link href="/emergency" className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/25">
-            <QrCode className="h-4 w-4" /> Emergency QR
+            <QrCode className="h-4 w-4" /> {t("emergency")}
           </Link>
         </div>
       </div>
@@ -91,12 +93,12 @@ export default function PatientDashboardPage() {
         ].map((k) => {
           const Icon = k.icon;
           return (
-            <Link key={k.label} href={k.href} className="mb-card flex items-center justify-between hover:border-teal-300">
+            <Link key={k.label} href={k.href} className="mb-card-interactive flex items-center justify-between">
               <div>
                 <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{k.label}</div>
-                <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">{k.value}</div>
+                <div className="mt-1.5 text-3xl font-extrabold tabular-nums tracking-tight text-slate-900 dark:text-white">{k.value}</div>
               </div>
-              <div className={`rounded-xl p-3 ${k.color}`}>
+              <div className={`rounded-2xl p-3.5 ${k.color}`}>
                 <Icon className="h-5 w-5" />
               </div>
             </Link>
@@ -113,7 +115,7 @@ export default function PatientDashboardPage() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 text-sm font-bold text-teal-700 dark:text-teal-300">
-                  <FileHeart className="h-4 w-4" /> AI Health Passport (Source-Linked)
+                  <FileHeart className="h-4 w-4" /> {t("aiPassportTitle")}
                 </div>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   {data.ai_summary_preview
@@ -122,9 +124,9 @@ export default function PatientDashboardPage() {
                 </p>
               </div>
               <div className="flex gap-2">
-                <Link href="/passport" className="mb-btn-primary py-2 text-xs">View Passport</Link>
+                <Link href="/passport" className="mb-btn-primary py-2 text-xs">{t("viewPassport")}</Link>
                 <Link href="/assistant" className="mb-btn-secondary py-2 text-xs">
-                  <Bot className="h-3.5 w-3.5" /> Ask AI
+                  <Bot className="h-3.5 w-3.5" /> {t("askAi")}
                 </Link>
               </div>
             </div>
@@ -133,18 +135,18 @@ export default function PatientDashboardPage() {
           {/* Recent Lab Results */}
           <div className="mb-card">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-bold">Recent Laboratory Results</h3>
-              <Link href="/analytics" className="text-xs font-semibold text-teal-600 hover:underline">Compare trends →</Link>
+              <h3 className="text-sm font-bold">{t("recentLabs")}</h3>
+              <Link href="/analytics" className="text-xs font-semibold text-teal-600 hover:underline">{t("compareTrends")}</Link>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-slate-100 text-xs text-slate-500 dark:border-slate-800">
                   <tr>
-                    <th className="py-2 pr-3">Test</th>
-                    <th className="py-2 pr-3">Result</th>
-                    <th className="py-2 pr-3">Reference</th>
-                    <th className="py-2 pr-3">Source</th>
-                    <th className="py-2">Status</th>
+                    <th className="py-2 pr-3">{t("colTest")}</th>
+                    <th className="py-2 pr-3">{t("colResult")}</th>
+                    <th className="py-2 pr-3">{t("colReference")}</th>
+                    <th className="py-2 pr-3">{t("colSource")}</th>
+                    <th className="py-2">{t("colStatus")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -169,8 +171,8 @@ export default function PatientDashboardPage() {
           {/* Recent Visits */}
           <div className="mb-card">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-bold">Recent Hospital Visits</h3>
-              <Link href="/timeline" className="text-xs font-semibold text-teal-600 hover:underline">Full timeline →</Link>
+              <h3 className="text-sm font-bold">{t("recentVisits")}</h3>
+              <Link href="/timeline" className="text-xs font-semibold text-teal-600 hover:underline">{t("fullTimeline")}</Link>
             </div>
             <div className="space-y-3">
               {data.recent_visits.map((v: any) => (
@@ -191,8 +193,8 @@ export default function PatientDashboardPage() {
           {/* Active Medications */}
           <div className="mb-card">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-bold">Current Recorded Medications</h3>
-              <Link href="/medications" className="text-xs font-semibold text-teal-600 hover:underline">Safety check →</Link>
+              <h3 className="text-sm font-bold">{t("currentMeds")}</h3>
+              <Link href="/medications" className="text-xs font-semibold text-teal-600 hover:underline">{t("safetyCheck")}</Link>
             </div>
             <div className="space-y-2.5">
               {data.medications.map((m: any) => (
@@ -206,7 +208,7 @@ export default function PatientDashboardPage() {
 
           {/* Allergies & Conditions */}
           <div className="mb-card">
-            <h3 className="mb-2 text-sm font-bold">Allergies &amp; Conditions</h3>
+            <h3 className="mb-2 text-sm font-bold">{t("allergiesConditions")}</h3>
             <div className="flex flex-wrap gap-1.5">
               {data.allergies.map((a: any) => (
                 <span key={a.id} className="mb-badge border border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-300">
@@ -224,8 +226,8 @@ export default function PatientDashboardPage() {
           {/* Upcoming Appointments */}
           <div className="mb-card">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="flex items-center gap-1.5 text-sm font-bold"><CalendarCheck className="h-4 w-4 text-teal-600" /> Upcoming Appointments</h3>
-              <Link href="/appointments" className="text-xs font-semibold text-teal-600 hover:underline">Prepare →</Link>
+              <h3 className="flex items-center gap-1.5 text-sm font-bold"><CalendarCheck className="h-4 w-4 text-teal-600" /> {t("upcomingAppts")}</h3>
+              <Link href="/appointments" className="text-xs font-semibold text-teal-600 hover:underline">{t("prepare")}</Link>
             </div>
             {data.upcoming_appointments.map((a: any) => (
               <div key={a.id} className="rounded-xl border border-slate-100 p-3 text-xs dark:border-slate-800">
@@ -240,8 +242,8 @@ export default function PatientDashboardPage() {
           {data.recovery_progress.length > 0 && (
             <div className="mb-card">
               <div className="mb-2 flex items-center justify-between">
-                <h3 className="text-sm font-bold">Recovery Progress</h3>
-                <Link href="/recovery" className="text-xs font-semibold text-teal-600 hover:underline">Checklist →</Link>
+                <h3 className="text-sm font-bold">{t("recoveryProgress")}</h3>
+                <Link href="/recovery" className="text-xs font-semibold text-teal-600 hover:underline">{t("checklist")}</Link>
               </div>
               {data.recovery_progress.map((rp: any) => (
                 <div key={rp.id}>
@@ -260,8 +262,8 @@ export default function PatientDashboardPage() {
           {/* Recent Access Activity */}
           <div className="mb-card">
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="flex items-center gap-1.5 text-sm font-bold"><Activity className="h-4 w-4 text-teal-600" /> Recent Access Log</h3>
-              <Link href="/security" className="text-xs font-semibold text-teal-600 hover:underline">Monitor →</Link>
+              <h3 className="flex items-center gap-1.5 text-sm font-bold"><Activity className="h-4 w-4 text-teal-600" /> {t("recentAccessLog")}</h3>
+              <Link href="/security" className="text-xs font-semibold text-teal-600 hover:underline">{t("monitor")}</Link>
             </div>
             <div className="space-y-2 text-xs">
               {data.recent_access_activity.slice(0, 4).map((ac: any) => (

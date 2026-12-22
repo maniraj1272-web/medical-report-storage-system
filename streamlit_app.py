@@ -97,13 +97,163 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      .demo-banner {
-        background: #134e4a; color: #f0fdfa; padding: 8px 14px; border-radius: 10px;
-        font-size: 12px; font-weight: 600; text-align: center; margin-bottom: 16px;
+      /* Hide default Streamlit footer/chrome for a sleek SaaS product look */
+      #MainMenu { visibility: hidden; }
+      footer { visibility: hidden; }
+      header[data-testid="stHeader"] {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid #e2e8f0;
       }
+
+      /* Global page canvas & typography */
+      .stApp {
+        background:
+          radial-gradient(circle at 95% 2%, rgba(20, 184, 166, 0.08), transparent 32%),
+          radial-gradient(circle at 5% 8%, rgba(59, 130, 246, 0.06), transparent 30%),
+          #f8fafc;
+        font-family: "Segoe UI Variable", "Inter", system-ui, -apple-system, sans-serif;
+        color: #0f172a;
+      }
+      section[data-testid="stSidebar"] {
+        background: #ffffff;
+        border-right: 1px solid #e2e8f0;
+      }
+      section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] > label {
+        border-radius: 12px;
+        padding: 8px 12px;
+        margin-bottom: 3px;
+        transition: all 0.15s ease;
+        border: 1px solid transparent;
+      }
+      section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] > label:hover {
+        background: #f1f5f9;
+      }
+      section[data-testid="stSidebar"] .stRadio > div[role="radiogroup"] > label:has(input:checked) {
+        background: linear-gradient(90deg, #f0fdfa, #f8fafc);
+        border-color: #99f6e4;
+        color: #0f766e;
+        font-weight: 600;
+      }
+
+      /* Top announcement banner */
+      .demo-banner {
+        background: linear-gradient(90deg, #134e4a, #0f766e, #1e3a8a);
+        color: #f0fdfa;
+        padding: 9px 16px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 10px -2px rgba(15, 118, 110, 0.25);
+      }
+
+      /* Hero & identity cards */
       .hero-card {
-        background: linear-gradient(135deg, #0f766e, #1d4ed8); color: #ffffff;
-        padding: 20px 24px; border-radius: 16px; margin-bottom: 18px;
+        background: linear-gradient(135deg, #0f766e 0%, #0d9488 48%, #1d4ed8 100%);
+        color: #ffffff;
+        padding: 26px 28px;
+        border-radius: 22px;
+        margin-bottom: 22px;
+        box-shadow: 0 18px 34px -18px rgba(15, 118, 110, 0.55);
+      }
+      .pill {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-right: 8px;
+      }
+
+      /* Elevated SaaS KPI cards */
+      div[data-testid="stMetric"] {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 16px 18px;
+        box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.05);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      }
+      div[data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        border-color: #5eead4;
+        box-shadow: 0 10px 24px -10px rgba(15, 118, 110, 0.18);
+      }
+      div[data-testid="stMetric"] label {
+        font-size: 12px !important;
+        color: #64748b !important;
+        font-weight: 600 !important;
+      }
+      div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+        font-size: 28px !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Cards, forms, expanders */
+      div[data-testid="stVerticalBlockBorderWrapper"] {
+        background: #ffffff;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 18px !important;
+        box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.05);
+      }
+      .stForm {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08);
+      }
+
+      /* Rounded brand buttons */
+      .stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        padding: 8px 16px !important;
+        transition: all 0.15s ease !important;
+      }
+      .stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"] {
+        background: linear-gradient(180deg, #14b8a6, #0d9488) !important;
+        border: none !important;
+        box-shadow: 0 4px 12px -2px rgba(13, 148, 136, 0.35) !important;
+      }
+      .stButton > button[kind="primary"]:hover, .stFormSubmitButton > button[kind="primary"]:hover {
+        background: linear-gradient(180deg, #0d9488, #0f766e) !important;
+        transform: translateY(-1px);
+      }
+
+      /* Landing brand header */
+      .mb-auth-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .mb-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #14b8a6, #2563eb);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.4);
+      }
+      .mb-feature-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: 0 2px 10px -3px rgba(15, 23, 42, 0.05);
+        margin-bottom: 10px;
       }
       .badge-ok { background:#dcfce7; color:#166534; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; }
       .badge-warn { background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; }
@@ -159,10 +309,112 @@ def login_user(db, email: str, password: str) -> tuple[User | None, str | None]:
 
 
 # ------------------------------------------------------------------------------
+# Language Dictionary (EN / HI / TE)
+# ------------------------------------------------------------------------------
+ST_I18N = {
+    "en": {
+        "app_name": "Medical Report Storage System",
+        "banner": "Synthetic Demo Environment — Medical Report Storage System. Never upload real patient medical data to a public demo instance.",
+        "sign_out": "Sign out",
+        "navigate": "Navigate",
+        "lang_label": "Language / भाषा / భాష",
+        "welcome": "Welcome",
+        "docs": "Stored Documents",
+        "meds": "Active Medications",
+        "allergies": "Known Allergies",
+        "pending": "Pending Consent Requests",
+        "recent_labs": "Recent Laboratory Results",
+        "audit_log": "Recent Record Access Audit Activity",
+        "Dashboard": "Dashboard",
+        "Medical Records & OCR": "Medical Records & OCR",
+        "Medical Timeline": "Medical Timeline",
+        "Lab Analytics": "Lab Analytics",
+        "AI Health Passport": "AI Health Passport",
+        "AI Assistant (EN/HI/TE)": "AI Assistant (EN/HI/TE)",
+        "Medications & Safety": "Medications & Safety",
+        "Consent Center": "Consent Center",
+        "Emergency QR Card": "Emergency QR Card",
+        "Family Health Vault": "Family Health Vault",
+        "Recovery Plan": "Recovery Plan",
+        "HL7 FHIR R4 / ABDM": "HL7 FHIR R4 / ABDM",
+        "Doctor Portal": "Doctor Portal",
+        "Hospital Portal": "Hospital Portal",
+        "Lab Portal": "Lab Portal",
+        "Pharmacist Portal": "Pharmacist Portal",
+        "Platform Admin Portal": "Platform Admin Portal",
+    },
+    "hi": {
+        "app_name": "मेडिकल रिपोर्ट स्टोरेज सिस्टम",
+        "banner": "सिंथेटिक डेमो वातावरण — कृपया वास्तविक रोगी डेटा अपलोड न करें।",
+        "sign_out": "साइन आउट",
+        "navigate": "मेनू",
+        "lang_label": "Language / भाषा / భాష",
+        "welcome": "स्वागत है",
+        "docs": "सहेजे गए दस्तावेज़",
+        "meds": "सक्रिय दवाइयां",
+        "allergies": "ज्ञात एलर्जी",
+        "pending": "लंबित सहमति अनुरोध",
+        "recent_labs": "हालिया लैब परिणाम",
+        "audit_log": "हालिया रिकॉर्ड एक्सेस ऑडिट",
+        "Dashboard": "डैशबोर्ड",
+        "Medical Records & OCR": "मेडिकल रिकॉर्ड और OCR",
+        "Medical Timeline": "मेडिकल टाइमलाइन",
+        "Lab Analytics": "लैब विश्लेषण",
+        "AI Health Passport": "AI हेल्थ पासपोर्ट",
+        "AI Assistant (EN/HI/TE)": "AI स्वास्थ्य सहायक",
+        "Medications & Safety": "दवाइयां और सुरक्षा",
+        "Consent Center": "सहमति केंद्र",
+        "Emergency QR Card": "आपातकालीन QR कार्ड",
+        "Family Health Vault": "परिवार स्वास्थ्य वॉल्ट",
+        "Recovery Plan": "रिकवरी योजना",
+        "HL7 FHIR R4 / ABDM": "HL7 FHIR R4 / ABDM",
+        "Doctor Portal": "डॉक्टर पोर्टल",
+        "Hospital Portal": "अस्पताल पोर्टल",
+        "Lab Portal": "लैब पोर्टल",
+        "Pharmacist Portal": "फार्मेसी पोर्टल",
+        "Platform Admin Portal": "प्लेटफॉर्म एडमिन पोर्टल",
+    },
+    "te": {
+        "app_name": "మెడికల్ రిపోర్ట్ స్టోరేజ్ సిస్టమ్",
+        "banner": "సింథటిక్ డెమో వాతావరణం — దయచేసి నిజమైన రోగి డేటాను అప్‌లోడ్ చేయవద్దు.",
+        "sign_out": "సైన్ అవుట్",
+        "navigate": "మెనూ",
+        "lang_label": "Language / भाषा / భాష",
+        "welcome": "స్వాగతం",
+        "docs": "నిల్వ చేసిన పత్రాలు",
+        "meds": "ప్రస్తుత మందులు",
+        "allergies": "తెలిసిన అలెర్జీలు",
+        "pending": "పెండింగ్ సమ్మతి అభ్యర్థనలు",
+        "recent_labs": "ఇటీవలి ల్యాబ్ ఫలితాలు",
+        "audit_log": "ఇటీవలి యాక్సెస్ ఆడిట్ లాగ్",
+        "Dashboard": "డ్యాష్‌బోర్డ్",
+        "Medical Records & OCR": "వైద్య రికార్డులు & OCR",
+        "Medical Timeline": "వైద్య టైమ్‌లైన్",
+        "Lab Analytics": "ల్యాబ్ విశ్లేషణ",
+        "AI Health Passport": "AI హెల్త్ పాస్‌పోర్ట్",
+        "AI Assistant (EN/HI/TE)": "AI ఆరోగ్య సహాయకుడు",
+        "Medications & Safety": "మందులు & భద్రత",
+        "Consent Center": "సమ్మతి కేంద్రం",
+        "Emergency QR Card": "అత్యవసర QR కార్డ్",
+        "Family Health Vault": "కుటుంబ ఆరోగ్య వాల్ట్",
+        "Recovery Plan": "రికవరీ ప్లాన్",
+        "HL7 FHIR R4 / ABDM": "HL7 FHIR R4 / ABDM",
+        "Doctor Portal": "డాక్టర్ పోర్టల్",
+        "Hospital Portal": "ఆసుపత్రి పోర్టల్",
+        "Lab Portal": "ల్యాబ్ పోర్టల్",
+        "Pharmacist Portal": "ఫార్మసీ పోర్టల్",
+        "Platform Admin Portal": "ప్లాట్‌ఫాం అడ్మిన్ పోర్టల్",
+    },
+}
+
+lang = st.session_state.get("ui_lang", "en")
+tr = ST_I18N.get(lang, ST_I18N["en"])
+
+# ------------------------------------------------------------------------------
 # Header Banner
 # ------------------------------------------------------------------------------
 st.markdown(
-    '<div class="demo-banner">Synthetic Demo Environment — Medical Report Storage System. Never upload real patient medical data to a public demo instance.</div>',
+    f'<div class="demo-banner">{tr["banner"]}</div>',
     unsafe_allow_html=True,
 )
 
@@ -184,8 +436,37 @@ try:
     # Unauthenticated Landing / Sign In / Register
     # --------------------------------------------------------------------------
     if not user:
-        st.title("Medical Report Storage System")
-        st.caption("One Patient. One Identity. One Connected Health History.")
+        st.markdown(
+            f"""
+            <div class="hero-card">
+              <div class="mb-auth-brand">
+                <div class="mb-logo">✚</div>
+                <div>
+                  <div style="font-size:24px;font-weight:800;letter-spacing:-0.02em;">{tr["app_name"]}</div>
+                  <div style="font-size:13px;opacity:0.9;">One Patient. One Identity. One Connected Health History.</div>
+                </div>
+              </div>
+              <div style="margin-top:10px;">
+                <span class="pill">HL7 FHIR R4</span>
+                <span class="pill">Private Encrypted Storage</span>
+                <span class="pill">Source-Linked AI Passport</span>
+                <span class="pill">EN / हिंदी / తెలుగు</span>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        lang_top = st.selectbox(
+            tr["lang_label"],
+            ["en", "hi", "te"],
+            index=["en", "hi", "te"].index(lang),
+            format_func=lambda x: {"en": "English (EN)", "hi": "हिंदी (HI)", "te": "తెలుగు (TE)"}[x],
+            key="login_lang_picker",
+        )
+        if lang_top != lang:
+            st.session_state["ui_lang"] = lang_top
+            st.rerun()
 
         col_l, col_r = st.columns([3, 2], gap="large")
         with col_l:
@@ -249,8 +530,29 @@ try:
     # --------------------------------------------------------------------------
     # Authenticated Sidebar Navigation
     # --------------------------------------------------------------------------
-    st.sidebar.markdown(f"### Medical Report Storage System")
-    st.sidebar.markdown(f"**{user.full_name}**  \n`{user.role.value.replace('_', ' ').upper()}`")
+    lang_choice = st.sidebar.selectbox(
+        tr["lang_label"],
+        ["en", "hi", "te"],
+        index=["en", "hi", "te"].index(lang),
+        format_func=lambda x: {"en": "English", "hi": "हिंदी", "te": "తెలుగు"}[x],
+    )
+    if lang_choice != lang:
+        st.session_state["ui_lang"] = lang_choice
+        st.rerun()
+
+    st.sidebar.markdown(
+        f"""
+        <div class="mb-auth-brand">
+          <div class="mb-logo" style="width:36px;height:36px;font-size:17px;border-radius:10px;">✚</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:#0f172a;line-height:1.2;">{tr['app_name']}</div>
+            <div style="font-size:10px;font-weight:700;color:#0d9488;text-transform:uppercase;letter-spacing:.05em;">{user.role.value.replace('_', ' ')}</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.sidebar.caption(f"**{user.full_name}**")
 
     if user.role in (UserRole.PATIENT, UserRole.CAREGIVER):
         nav_options = [
@@ -278,10 +580,9 @@ try:
     else:
         nav_options = ["Platform Admin Portal"]
 
-    page = st.sidebar.radio("Navigate", nav_options)
-    lang = st.sidebar.selectbox("Assistant Language", ["en", "hi", "te"], format_func=lambda x: {"en": "English", "hi": "हिंदी", "te": "తెలుగు"}[x])
+    page = st.sidebar.radio(tr["navigate"], nav_options, format_func=lambda opt: tr.get(opt, opt))
 
-    if st.sidebar.button("Sign out", use_container_width=True):
+    if st.sidebar.button(tr["sign_out"], use_container_width=True):
         st.session_state.clear()
         st.rerun()
 
@@ -305,22 +606,25 @@ try:
 
         st.markdown(
             f"""<div class="hero-card">
-              <div style="font-size:12px;opacity:.9;">Medical ID: <b>{patient.medical_id}</b> &nbsp;|&nbsp; Blood Group: <b>{patient.blood_group or '—'}</b> ({patient.blood_group_status.value})</div>
-              <h2 style="margin:6px 0 2px 0;color:#fff;">Welcome, {patient.full_name}</h2>
-              <div style="font-size:13px;opacity:.9;">Emergency Contact: {patient.emergency_contact_name or '—'} {patient.emergency_contact_phone or ''}</div>
+              <div style="margin-bottom:8px;">
+                <span class="pill">{patient.medical_id}</span>
+                <span class="pill">{patient.blood_group or '—'} ({patient.blood_group_status.value})</span>
+              </div>
+              <h2 style="margin:4px 0 4px 0;color:#fff;font-weight:800;">{tr['welcome']}, {patient.full_name}</h2>
+              <div style="font-size:13px;opacity:.92;">Emergency Contact: {patient.emergency_contact_name or '—'} {patient.emergency_contact_phone or ''}</div>
             </div>""",
             unsafe_allow_html=True,
         )
 
         c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Stored Documents", len(docs))
-        c2.metric("Active Medications", len(meds))
-        c3.metric("Known Allergies", len(allergies))
-        c4.metric("Pending Consent Requests", pending)
+        c1.metric(tr["docs"], len(docs))
+        c2.metric(tr["meds"], len(meds))
+        c3.metric(tr["allergies"], len(allergies))
+        c4.metric(tr["pending"], pending)
 
         left, right = st.columns([2, 1])
         with left:
-            st.subheader("Recent Laboratory Results")
+            st.subheader(tr["recent_labs"])
             if labs:
                 st.dataframe(
                     pd.DataFrame(
@@ -340,13 +644,13 @@ try:
                     hide_index=True,
                 )
         with right:
-            st.subheader("Active Medications")
+            st.subheader(tr["meds"])
             for m in meds:
                 st.info(f"**{m.medicine_name} {m.dosage or ''}** — {m.frequency or ''} ({m.hospital_name or 'Recorded'})")
             if allergies:
                 st.error("Allergies: " + ", ".join(a.substance for a in allergies))
 
-        st.subheader("Recent Record Access Audit Activity")
+        st.subheader(tr["audit_log"])
         if audits:
             st.dataframe(
                 pd.DataFrame(

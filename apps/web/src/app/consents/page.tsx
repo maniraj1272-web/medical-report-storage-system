@@ -72,12 +72,12 @@ export default function ConsentsPage() {
     <AppShell title={t("consents")}>
       <div className="mb-6 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-xs text-teal-900 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
         <ShieldCheck className="mr-1.5 inline h-4 w-4" />
-        Backend-enforced consent: revoked or expired grants immediately return HTTP 403 on all medical record endpoints.
+        {t("consentsNotice")}
       </div>
 
       {user && user.role !== "patient" && (
         <form onSubmit={sendRequest} className="mb-card mb-6 space-y-3">
-          <h2 className="text-sm font-bold">Request Time-Limited Patient Access</h2>
+          <h2 className="text-sm font-bold">{t("requestAccessTitle")}</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <input required className="mb-input" placeholder="Patient Medical ID (e.g. MB-ANNY-2026)" value={reqMedId} onChange={(e) => setReqMedId(e.target.value)} />
             <input required className="mb-input" placeholder="Purpose of access" value={purpose} onChange={(e) => setPurpose(e.target.value)} />
@@ -97,7 +97,7 @@ export default function ConsentsPage() {
               </button>
             ))}
           </div>
-          <button type="submit" className="mb-btn-primary text-xs">Send Consent Request</button>
+          <button type="submit" className="mb-btn-primary text-xs">{t("sendConsentReq")}</button>
         </form>
       )}
 
@@ -106,10 +106,10 @@ export default function ConsentsPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="mb-card">
-            <h2 className="mb-3 text-sm font-bold">Access Requests ({data?.requests.length || 0})</h2>
+            <h2 className="mb-3 text-sm font-bold">{t("accessRequests")} ({data?.requests.length || 0})</h2>
             <div className="space-y-3">
               {(data?.requests || []).length === 0 ? (
-                <p className="text-xs text-slate-500">No consent requests found.</p>
+                <p className="text-xs text-slate-500">{t("noConsentReqs")}</p>
               ) : (
                 data!.requests.map((r) => (
                   <div key={r.id} className="rounded-xl border border-slate-100 p-3.5 text-sm dark:border-slate-800">
@@ -124,10 +124,10 @@ export default function ConsentsPage() {
                     {user?.role === "patient" && r.status === "pending" && (
                       <div className="mt-3 flex gap-2">
                         <button onClick={() => decide(r.id, "approve")} className="mb-btn-primary py-1.5 text-xs">
-                          <Check className="h-3.5 w-3.5" /> Approve (72h)
+                          <Check className="h-3.5 w-3.5" /> {t("approve")} (72h)
                         </button>
                         <button onClick={() => decide(r.id, "reject")} className="mb-btn-secondary py-1.5 text-xs text-rose-600">
-                          <X className="h-3.5 w-3.5" /> Reject
+                          <X className="h-3.5 w-3.5" /> {t("reject")}
                         </button>
                       </div>
                     )}
@@ -138,10 +138,10 @@ export default function ConsentsPage() {
           </div>
 
           <div className="mb-card">
-            <h2 className="mb-3 text-sm font-bold">Active &amp; Historical Grants ({data?.grants.length || 0})</h2>
+            <h2 className="mb-3 text-sm font-bold">{t("activeGrants")} ({data?.grants.length || 0})</h2>
             <div className="space-y-3">
               {(data?.grants || []).length === 0 ? (
-                <p className="text-xs text-slate-500">No grants yet.</p>
+                <p className="text-xs text-slate-500">{t("noGrantsYet")}</p>
               ) : (
                 data!.grants.map((g) => (
                   <div key={g.id} className="rounded-xl border border-slate-100 p-3.5 text-sm dark:border-slate-800">
@@ -157,7 +157,7 @@ export default function ConsentsPage() {
                     </div>
                     {user?.role === "patient" && g.status === "active" && (
                       <button onClick={() => revoke(g.id)} className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300">
-                        Revoke Immediately
+                        {t("revoke")}
                       </button>
                     )}
                   </div>

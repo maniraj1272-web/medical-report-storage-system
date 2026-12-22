@@ -168,14 +168,14 @@ export default function RecordsPage() {
           <div className="flex items-center gap-2 text-sm font-bold">
             <UploadCloud className="h-4 w-4 text-teal-600" /> {t("uploadRecord")}
           </div>
-          <p className="text-xs text-slate-500">PDF, JPG, JPEG, or PNG (max 25 MB). Stored in private object storage with SHA-256 deduplication and OCR extraction.</p>
+          <p className="text-xs text-slate-500">{t("uploadHint")}</p>
           <input
             type="file"
             accept=".pdf,.jpg,.jpeg,.png"
             onChange={(e) => setFile(e.target.files?.[0] || null)}
             className="block w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-800"
           />
-          <input required className="mb-input" placeholder="Document title" value={title} onChange={(e) => setTitle(e.target.value)} />
+          <input required className="mb-input" placeholder={t("docTitlePlaceholder")} value={title} onChange={(e) => setTitle(e.target.value)} />
           <select className="mb-input" value={uploadCat} onChange={(e) => setUploadCat(e.target.value)}>
             <option value="blood_test">Blood Test Report</option>
             <option value="lab_report">Laboratory Report</option>
@@ -190,10 +190,10 @@ export default function RecordsPage() {
             <option value="medical_bill">Medical Bill</option>
             <option value="insurance">Insurance Document</option>
           </select>
-          <input className="mb-input" placeholder="Hospital / Lab name (optional)" value={hospital} onChange={(e) => setHospital(e.target.value)} />
+          <input className="mb-input" placeholder={t("hospPlaceholder")} value={hospital} onChange={(e) => setHospital(e.target.value)} />
           <input type="date" className="mb-input" value={docDate} onChange={(e) => setDocDate(e.target.value)} />
           <button disabled={uploading} type="submit" className="mb-btn-primary w-full">
-            {uploading ? "Scanning & Processing OCR..." : "Upload & Run OCR"}
+            {uploading ? t("loading") : t("uploadRunOcr")}
           </button>
         </form>
 
@@ -210,7 +210,7 @@ export default function RecordsPage() {
               />
             </div>
             <select className="mb-input w-48" value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="">All Categories</option>
+              <option value="">{t("allCategories")}</option>
               <option value="blood_test">Blood Test</option>
               <option value="lab_report">Lab Report</option>
               <option value="prescription">Prescription</option>
@@ -235,7 +235,7 @@ export default function RecordsPage() {
               </pre>
               <div className="mt-3 flex gap-2">
                 <button onClick={approveOcr} className="mb-btn-primary py-2 text-xs">
-                  <CheckCircle2 className="h-4 w-4" /> Confirm &amp; Save to Timeline
+                  <CheckCircle2 className="h-4 w-4" /> {t("confirmSaveTimeline")}
                 </button>
               </div>
             </div>
@@ -244,7 +244,7 @@ export default function RecordsPage() {
           {isLoading ? (
             <div className="h-40 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
           ) : docs.length === 0 ? (
-            <div className="mb-card text-center text-sm text-slate-500">No authorized documents match your search.</div>
+            <div className="mb-card text-center text-sm text-slate-500">{t("noDocsMatch")}</div>
           ) : (
             <div className="space-y-3">
               {docs.map((d) => (
@@ -277,16 +277,16 @@ export default function RecordsPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-medium text-slate-400">v{d.version_number}</span>
                     <button onClick={() => openPreview(d)} className="mb-btn-secondary py-1.5 text-xs" title="Secure inline preview">
-                      <Eye className="h-3.5 w-3.5" /> Preview
+                      <Eye className="h-3.5 w-3.5" /> {t("preview")}
                     </button>
                     <button onClick={() => reprocessOcr(d.id)} className="mb-btn-secondary py-1.5 text-xs" title="Re-run OCR extraction">
                       <RefreshCw className="h-3.5 w-3.5" /> OCR
                     </button>
                     <button onClick={() => secureDownload(d)} className="mb-btn-secondary py-1.5 text-xs">
-                      <Download className="h-3.5 w-3.5" /> Download
+                      <Download className="h-3.5 w-3.5" /> {t("download")}
                     </button>
                     <button onClick={() => setVersionDocId(versionDocId === d.id ? null : d.id)} className="mb-btn-secondary py-1.5 text-xs" title="Upload new version">
-                      <GitBranch className="h-3.5 w-3.5" /> New Version
+                      <GitBranch className="h-3.5 w-3.5" /> {t("newVersion")}
                     </button>
                     <button onClick={() => archiveDoc(d.id)} className="rounded-xl border border-slate-200 p-2 text-slate-400 hover:bg-slate-100 hover:text-rose-600 dark:border-slate-700" title="Archive (retention-safe)" aria-label="Archive document">
                       <Archive className="h-3.5 w-3.5" />

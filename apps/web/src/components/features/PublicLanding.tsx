@@ -44,7 +44,7 @@ export function PublicLanding() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <div className="bg-teal-900 px-4 py-1.5 text-center text-xs font-medium text-teal-50">
+      <div className="bg-gradient-to-r from-teal-900 via-teal-800 to-blue-900 px-4 py-1.5 text-center text-xs font-medium text-teal-50 print:hidden">
         {t("demoBanner")}
       </div>
 
@@ -55,14 +55,14 @@ export function PublicLanding() {
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-blue-600 text-white">
               <HeartPulse className="h-5 w-5" />
             </div>
-            <span className="text-base font-bold tracking-tight">Medical Report Storage System</span>
+            <span className="text-base font-bold tracking-tight">{t("appName")}</span>
           </div>
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
-            <a href="#how-it-works" className="hover:text-teal-600">How it works</a>
-            <a href="#features" className="hover:text-teal-600">Features</a>
-            <a href="#security" className="hover:text-teal-600">Security</a>
-            <a href="#faq" className="hover:text-teal-600">FAQ</a>
-            <a href="#contact" className="hover:text-teal-600">Contact</a>
+            <a href="#how-it-works" className="hover:text-teal-600">{t("navHowItWorks")}</a>
+            <a href="#features" className="hover:text-teal-600">{t("navFeatures")}</a>
+            <a href="#security" className="hover:text-teal-600">{t("navSecurity")}</a>
+            <a href="#faq" className="hover:text-teal-600">{t("navFaq")}</a>
+            <a href="#contact" className="hover:text-teal-600">{t("navContact")}</a>
           </nav>
           <div className="flex items-center gap-2">
             <select
@@ -86,33 +86,36 @@ export function PublicLanding() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-teal-50/70 via-white to-white py-20 dark:border-slate-800 dark:from-teal-950/30 dark:via-slate-950 dark:to-slate-950">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-teal-50/80 via-white to-white py-20 dark:border-slate-800 dark:from-teal-950/30 dark:via-slate-950 dark:to-slate-950 sm:py-24">
+        <div className="mb-grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
+        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal-300/20 blur-3xl dark:bg-teal-600/10" />
+        <div className="pointer-events-none absolute bottom-0 left-10 h-64 w-64 rounded-full bg-blue-300/20 blur-3xl dark:bg-blue-600/10" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
               <Sparkles className="h-3.5 w-3.5" />
-              HL7 FHIR R4 &amp; ABDM-Ready Architecture (Sandbox Adapter)
+              {t("heroBadge")}
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-              One Patient. One Identity. <span className="text-teal-600 dark:text-teal-400">One Connected Health History.</span>
+              {t("heroTitle1")} <span className="text-teal-600 dark:text-teal-400">{t("heroTitle2")}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-              Carry your complete medical timeline across hospitals, diagnostic labs, doctors, and caregivers — with granular time-limited consent, private encrypted storage, OCR extraction, and a source-linked AI Health Passport.
+              {t("heroDesc")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/auth?mode=register" className="mb-btn-primary px-6 py-3 text-base">
-                Get started free <ArrowRight className="h-4 w-4" />
+                {t("getStarted")} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/auth?mode=login" className="mb-btn-secondary px-6 py-3 text-base">
-                Try Synthetic Demo Portals
+                {t("tryDemo")}
               </Link>
             </div>
             <p className="mt-4 text-xs text-slate-500">
-              Demonstration environment uses 100% synthetic data. Not a government-certified ABDM deployment or medical device.
+              {t("heroDisclaimer")}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-3xl border border-slate-200/90 bg-white/95 p-6 shadow-2xl shadow-slate-900/5 ring-1 ring-slate-900/5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 dark:ring-white/5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-teal-600">AI Health Passport Preview</div>
@@ -153,8 +156,8 @@ export function PublicLanding() {
       {/* How it works */}
       <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight">How Medical Report Storage System Works</h2>
-          <p className="mt-2 text-slate-600 dark:text-slate-400">Built around patient ownership, strict backend consent enforcement, and clinical transparency.</p>
+          <h2 className="text-3xl font-bold tracking-tight">{t("howItWorksTitle")}</h2>
+          <p className="mt-2 text-slate-600 dark:text-slate-400">{t("howItWorksSub")}</p>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-4">
           {[
@@ -163,8 +166,8 @@ export function PublicLanding() {
             { step: "03", title: "Connected Insights", desc: "Historical labs compare across hospitals with unit normalization, source links, and conflict detection." },
             { step: "04", title: "Consent-Based Sharing", desc: "Approve time-limited, category-scoped access for doctors. Revoke instantly and monitor every view." },
           ].map((it) => (
-            <div key={it.step} className="mb-card">
-              <div className="text-xs font-bold tracking-widest text-teal-600">STEP {it.step}</div>
+            <div key={it.step} className="mb-card-interactive relative">
+              <div className="inline-flex rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-bold tracking-widest text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">STEP {it.step}</div>
               <h3 className="mt-2 text-base font-bold">{it.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{it.desc}</p>
             </div>
@@ -175,7 +178,7 @@ export function PublicLanding() {
       {/* Features */}
       <section id="features" className="border-y border-slate-100 bg-slate-50/70 py-16 dark:border-slate-800 dark:bg-slate-900/40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="text-center text-3xl font-bold tracking-tight">One Ecosystem for Every Stakeholder</h2>
+          <h2 className="text-center text-3xl font-bold tracking-tight">{t("stakeholdersTitle")}</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               { icon: FileHeart, title: "AI Health Passport", desc: "Structured medical summary with exact source-document citations, clinician review, and printable export." },
@@ -187,8 +190,8 @@ export function PublicLanding() {
             ].map((f) => {
               const Icon = f.icon;
               return (
-                <div key={f.title} className="mb-card">
-                  <div className="mb-3 inline-flex rounded-xl bg-teal-50 p-2.5 text-teal-600 dark:bg-teal-950/60 dark:text-teal-300">
+                <div key={f.title} className="mb-card-interactive">
+                  <div className="mb-3 inline-flex rounded-xl bg-gradient-to-br from-teal-50 to-blue-50 p-2.5 text-teal-600 ring-1 ring-teal-500/10 dark:from-teal-950/60 dark:to-blue-950/40 dark:text-teal-300">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="text-base font-bold">{f.title}</h3>
@@ -234,7 +237,7 @@ export function PublicLanding() {
       {/* FAQ */}
       <section id="faq" className="border-t border-slate-100 bg-slate-50/70 py-16 dark:border-slate-800 dark:bg-slate-900/40">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <h2 className="text-center text-3xl font-bold tracking-tight">Frequently Asked Questions</h2>
+          <h2 className="text-center text-3xl font-bold tracking-tight">{t("faqTitle")}</h2>
           <div className="mt-8 space-y-4">
             {[
               { q: "Is Medical Report Storage System officially certified under ABDM or DPDP Act 2023?", a: "No. Medical Report Storage System is a production-oriented engineering foundation designed with HL7 FHIR R4 and ABDM-ready sandbox adapters. Legal compliance review, NHA onboarding, clinical validation, and security audits are required before production healthcare use." },
@@ -252,7 +255,7 @@ export function PublicLanding() {
 
       {/* Contact */}
       <section id="contact" className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <h2 className="text-center text-3xl font-bold tracking-tight">Contact the Medical Report Storage System Team</h2>
+        <h2 className="text-center text-3xl font-bold tracking-tight">{t("contactTitle")}</h2>
         <form onSubmit={handleContact} className="mb-card mt-8 space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <input required className="mb-input" placeholder="Your name" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
@@ -261,7 +264,7 @@ export function PublicLanding() {
           <input required className="mb-input" placeholder="Subject" value={contact.subject} onChange={(e) => setContact({ ...contact, subject: e.target.value })} />
           <textarea required rows={4} className="mb-input" placeholder="How can we help?" value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} />
           <button disabled={sending} type="submit" className="mb-btn-primary w-full">
-            {sending ? "Sending..." : "Send Message"}
+            {sending ? t("sending") : t("sendMessage")}
           </button>
         </form>
       </section>

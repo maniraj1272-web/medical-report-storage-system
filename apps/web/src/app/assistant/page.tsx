@@ -50,7 +50,7 @@ export default function AssistantPage() {
     <AppShell title={t("assistant")}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-2.5 text-xs text-teal-900 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
         <span className="inline-flex items-center gap-1.5">
-          <Sparkles className="h-4 w-4" /> Patient-isolated RAG • Mock safe provider • Source-cited • Prompt-injection protected
+          <Sparkles className="h-4 w-4" /> {t("assistantBadge")}
         </span>
         <select
           value={locale}
@@ -68,8 +68,8 @@ export default function AssistantPage() {
           {messages.length === 0 && (
             <div className="py-10 text-center">
               <Bot className="mx-auto h-10 w-10 text-teal-600" />
-              <h2 className="mt-2 text-base font-bold">Ask about your authorized medical records</h2>
-              <p className="mt-1 text-xs text-slate-500">Try a question below (English, Hindi, or Telugu supported).</p>
+              <h2 className="mt-2 text-base font-bold">{t("assistantEmptyTitle")}</h2>
+              <p className="mt-1 text-xs text-slate-500">{t("assistantEmptySub")}</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {SAMPLES.map((s) => (
                   <button
@@ -96,7 +96,7 @@ export default function AssistantPage() {
                 {m.content}
                 {m.citations && m.citations.length > 0 && (
                   <div className="mt-3 space-y-1 border-t border-slate-200 pt-2 text-[11px] dark:border-slate-600">
-                    <div className="font-bold text-slate-500 dark:text-slate-300">Sources:</div>
+                    <div className="font-bold text-slate-500 dark:text-slate-300">{t("sources")}</div>
                     {m.citations.map((c: any, ci: number) => (
                       <div key={ci} className="text-teal-700 dark:text-teal-300">
                         • {c.document_title} ({c.hospital_name || "Facility"}, {c.document_date || "Date N/A"})
@@ -107,7 +107,7 @@ export default function AssistantPage() {
               </div>
             </div>
           ))}
-          {loading && <div className="text-xs text-slate-500">Searching authorized records...</div>}
+          {loading && <div className="text-xs text-slate-500">{t("assistantSearching")}</div>}
         </div>
 
         <form
@@ -119,7 +119,7 @@ export default function AssistantPage() {
         >
           <input
             className="mb-input flex-1"
-            placeholder="Ask a question about your uploaded medical records..."
+            placeholder={t("assistantPlaceholder")}
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />

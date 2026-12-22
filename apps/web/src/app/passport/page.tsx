@@ -62,23 +62,23 @@ export default function PassportPage() {
     <AppShell title={t("passport")}>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Every statement is linked to its original authorized medical document.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{t("passportSub")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={generateNew} className="mb-btn-primary text-xs">
-            <RefreshCw className="h-3.5 w-3.5" /> Regenerate Passport
+            <RefreshCw className="h-3.5 w-3.5" /> {t("regenPassport")}
           </button>
           <button onClick={() => window.print()} className="mb-btn-secondary text-xs">
-            <Printer className="h-3.5 w-3.5" /> Print
+            <Printer className="h-3.5 w-3.5" /> {t("print")}
           </button>
           {passport && (
             <button onClick={() => downloadPdf(passport.id)} className="mb-btn-secondary text-xs">
-              <Download className="h-3.5 w-3.5" /> Download PDF
+              <Download className="h-3.5 w-3.5" /> {t("downloadPdf")}
             </button>
           )}
           {user?.role === "doctor" && passport && (
             <button onClick={() => reviewPassport(passport.id)} className="mb-btn-secondary text-xs">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Mark Clinician Reviewed
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> {t("markReviewed")}
             </button>
           )}
         </div>
@@ -95,7 +95,7 @@ export default function PassportPage() {
       ) : (
         <div className="space-y-6">
           <div className="mb-card border-amber-200 bg-amber-50/70 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-            <strong>Safety Notice:</strong> {content.safety_disclaimer}
+            <strong>{t("safetyNotice")}</strong> {content.safety_disclaimer}
           </div>
 
           <div className="mb-card">
@@ -113,7 +113,7 @@ export default function PassportPage() {
 
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Documented Conditions</h3>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">{t("documentedConditions")}</h3>
                 <ul className="mt-2 space-y-1.5 text-sm">
                   {content.documented_conditions.map((c: any, idx: number) => (
                     <li key={idx} className="rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/60">
@@ -124,7 +124,7 @@ export default function PassportPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-sm font-bold text-rose-700 dark:text-rose-300">Known Allergies</h3>
+                <h3 className="text-sm font-bold text-rose-700 dark:text-rose-300">{t("knownAllergies")}</h3>
                 <ul className="mt-2 space-y-1.5 text-sm">
                   {content.known_allergies.map((a: any, idx: number) => (
                     <li key={idx} className="rounded-lg bg-rose-50 px-3 py-2 dark:bg-rose-950/30">
@@ -135,7 +135,7 @@ export default function PassportPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-sm font-bold">Current Recorded Medications</h3>
+                <h3 className="text-sm font-bold">{t("currentMeds")}</h3>
                 <ul className="mt-2 space-y-1.5 text-sm">
                   {content.current_medications.map((m: any, idx: number) => (
                     <li key={idx} className="rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/60">
@@ -146,7 +146,7 @@ export default function PassportPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-sm font-bold">Missing / Conflicting Information</h3>
+                <h3 className="text-sm font-bold">{t("missingConflicting")}</h3>
                 <ul className="mt-2 space-y-1.5 text-sm">
                   {(content.missing_or_conflicting_info || []).length === 0 ? (
                     <li className="text-xs text-slate-500">No missing core profile fields flagged.</li>
@@ -161,7 +161,7 @@ export default function PassportPage() {
           </div>
 
           <div className="mb-card">
-            <h3 className="mb-3 text-sm font-bold">Source Evidence References ({(passport.source_references || []).length})</h3>
+            <h3 className="mb-3 text-sm font-bold">{t("sourceEvidence")} ({(passport.source_references || []).length})</h3>
             <div className="space-y-2 text-xs">
               {(passport.source_references || []).map((r: any) => (
                 <div key={r.id || r.statement} className="rounded-xl border border-slate-100 p-3 dark:border-slate-800">

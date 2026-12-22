@@ -105,14 +105,14 @@ export function AppShell({ children, title }: { children: React.ReactNode; title
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
       {/* Persistent synthetic demo notice */}
-      <div className="bg-teal-900 px-4 py-1.5 text-center text-xs font-medium text-teal-50 dark:bg-teal-950">
+      <div className="bg-gradient-to-r from-teal-900 via-teal-800 to-blue-900 px-4 py-1.5 text-center text-xs font-medium text-teal-50 print:hidden">
         {t("demoBanner")}
       </div>
 
       <div className="flex flex-1">
         {/* Desktop Sidebar */}
         <aside
-          className={`hidden border-r border-slate-200 bg-white transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 lg:flex lg:flex-col ${
+          className={`hidden border-r border-slate-200/80 bg-white transition-all duration-200 print:hidden dark:border-slate-800 dark:bg-slate-900 lg:flex lg:flex-col ${
             collapsed ? "w-20" : "w-64"
           }`}
         >
@@ -123,7 +123,7 @@ export function AppShell({ children, title }: { children: React.ReactNode; title
               </div>
               {!collapsed && (
                 <div className="leading-tight">
-                  <div className="text-xs font-bold leading-tight tracking-tight text-slate-900 dark:text-white">Medical Report Storage System</div>
+                  <div className="text-xs font-bold leading-tight tracking-tight text-slate-900 dark:text-white">{t("appName")}</div>
                   <div className="text-[10px] font-medium uppercase tracking-wider text-teal-600 dark:text-teal-400">
                     {user?.role.replace("_", " ") || "Health OS"}
                   </div>
@@ -150,8 +150,8 @@ export function AppShell({ children, title }: { children: React.ReactNode; title
                   title={t(item.labelKey)}
                   className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                     active
-                      ? "bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                      ? "bg-gradient-to-r from-teal-50 to-teal-50/40 text-teal-800 ring-1 ring-teal-500/15 dark:from-teal-950/80 dark:to-teal-950/30 dark:text-teal-200"
+                      : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-slate-100"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -186,7 +186,7 @@ export function AppShell({ children, title }: { children: React.ReactNode; title
             <div className="fixed inset-0 bg-slate-900/50" onClick={() => setMobileOpen(false)} />
             <div className="relative z-10 flex w-72 flex-col bg-white dark:bg-slate-900">
               <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
-                <span className="text-sm font-bold text-slate-900 dark:text-white">Medical Report Storage System</span>
+                <span className="text-sm font-bold text-slate-900 dark:text-white">{t("appName")}</span>
                 <button onClick={() => setMobileOpen(false)} className="rounded-lg p-1.5 text-slate-500" aria-label="Close menu">
                   <X className="h-5 w-5" />
                 </button>
@@ -238,18 +238,18 @@ export function AppShell({ children, title }: { children: React.ReactNode; title
                     type="search"
                     value={searchQ}
                     onChange={(e) => runSearch(e.target.value)}
-                    placeholder="Search records, labs, meds..."
+                    placeholder={t("searchPlaceholder")}
                     aria-label="Global medical record search"
                     className="w-56 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                   />
                   {searchRes && (
                     <div className="absolute right-0 top-10 z-50 w-80 rounded-xl border border-slate-200 bg-white p-3 text-xs shadow-xl dark:border-slate-700 dark:bg-slate-900">
                       <div className="mb-1.5 flex justify-between font-bold text-slate-500">
-                        <span>Authorized Search Results</span>
-                        <button onClick={() => { setSearchQ(""); setSearchRes(null); }}>Close</button>
+                        <span>{t("searchResults")}</span>
+                        <button onClick={() => { setSearchQ(""); setSearchRes(null); }}>{t("close")}</button>
                       </div>
                       {(searchRes.documents?.length || 0) + (searchRes.medications?.length || 0) + (searchRes.labs?.length || 0) === 0 ? (
-                        <div className="py-2 text-slate-500">No matches found.</div>
+                        <div className="py-2 text-slate-500">{t("noMatches")}</div>
                       ) : (
                         <div className="space-y-1.5 max-h-64 overflow-auto">
                           {searchRes.documents?.map((d: any) => (
@@ -332,11 +332,11 @@ export function AppShell({ children, title }: { children: React.ReactNode; title
           {/* Mobile bottom nav */}
           <nav className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white py-2 dark:border-slate-800 dark:bg-slate-900 lg:hidden">
             {[
-              { href: "/dashboard", label: "Home", icon: LayoutDashboard },
-              { href: "/records", label: "Records", icon: FileText },
-              { href: "/passport", label: "Passport", icon: FileHeart },
-              { href: "/consents", label: "Consent", icon: ShieldCheck },
-              { href: "/emergency", label: "SOS QR", icon: QrCode },
+              { href: "/dashboard", label: t("navHome"), icon: LayoutDashboard },
+              { href: "/records", label: t("navRecords"), icon: FileText },
+              { href: "/passport", label: t("navPassport"), icon: FileHeart },
+              { href: "/consents", label: t("navConsent"), icon: ShieldCheck },
+              { href: "/emergency", label: t("navSos"), icon: QrCode },
             ].map((m) => {
               const Icon = m.icon;
               const active = pathname === m.href;

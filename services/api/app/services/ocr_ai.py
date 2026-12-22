@@ -418,10 +418,19 @@ def answer_patient_question(
     if any(k in q_low for k in ["medication", "medicine", "prescription", "drug", "दवा", "మందు"]):
         active_meds = [m for m in medications if m.status == "active"]
         if not active_meds:
-            ans = "No active medications are currently recorded in your authorized records."
+            ans = {
+                "en": "No active medications are currently recorded in your authorized records.",
+                "hi": "आपके अधिकृत रिकॉर्ड में वर्तमान में कोई सक्रिय दवाई दर्ज नहीं है।",
+                "te": "మీ అధికార రికార్డులలో ప్రస్తుతం ఎటువంటి మందులు నమోదు కాలేదు.",
+            }[lang]
         else:
             lines = [f"- {m.medicine_name} {m.dosage or ''} ({m.frequency or 'schedule not specified'}) — {m.hospital_name or 'Recorded'}" for m in active_meds]
-            ans = "Here are the active medications recorded in your authorized records:\n" + "\n".join(lines)
+            intro = {
+                "en": "Here are the active medications recorded in your authorized records:\n",
+                "hi": "आपके अधिकृत रिकॉर्ड में दर्ज सक्रिय दवाइयां:\n",
+                "te": "మీ అధికార రికార్డులలో నమోదైన ప్రస్తుత మందులు:\n",
+            }[lang]
+            ans = intro + "\n".join(lines)
             for m in active_meds[:4]:
                 if m.source_document_id and m.source_document_id in doc_map:
                     cite_doc(doc_map[m.source_document_id], f"{m.medicine_name} {m.dosage or ''} {m.frequency or ''}")
@@ -447,12 +456,26 @@ def answer_patient_question(
                     lines.append(f"- {tname}: {curr.value_numeric} {curr.unit or ''} ({curr.measured_at.date()}, {curr.source_hospital or 'Lab'}) [Ref: {curr.reference_range_text or 'N/A'}]")
                     if curr.source_document_id in doc_map:
                         cite_doc(doc_map[curr.source_document_id], f"{tname}: {curr.value_numeric} {curr.unit or ''}")
-            ans = "Here is a factual comparison of your recorded laboratory values (please review interpretation with your doctor):\n" + "\n".join(lines)
+            intro = {
+                "en": "Here is a factual comparison of your recorded laboratory values (please review interpretation with your doctor):\n",
+                "hi": "आपके दर्ज लैब परिणामों की तथ्यात्मक तुलना (कृपया अपने डॉक्टर से समीक्षा करें):\n",
+                "te": "మీ నమోదైన ల్యాబ్ ఫలితాల పోలిక (దయచేసి మీ డాక్టర్‌తో సమీక్షించండి):\n",
+            }[lang]
+            ans = intro + "\n".join(lines)
     elif any(k in q_low for k in ["allerg", "एलर्जी", "అలెర్జీ"]):
         if not allergies:
-            ans = "No allergies are documented in your authorized records."
+            ans = {
+                "en": "No allergies are documented in your authorized records.",
+                "hi": "आपके अधिकृत रिकॉर्ड में कोई एलर्जी दर्ज नहीं है।",
+                "te": "మీ అధికార రికార్డులలో ఎటువంటి అలెర్జీలు నమోదు కాలేదు.",
+            }[lang]
         else:
-            ans = "Documented allergies:\n" + "\n".join(f"- {a.substance} (severity: {a.severity}; reaction: {a.reaction or 'not specified'})" for a in allergies)
+            intro = {
+                "en": "Documented allergies:\n",
+                "hi": "दर्ज की गई एलर्जी:\n",
+                "te": "నమోదైన అలెర్జీలు:\n",
+            }[lang]
+            ans = intro + "\n".join(f"- {a.substance} (severity: {a.severity}; reaction: {a.reaction or 'not specified'})" for a in allergies)
             for a in allergies[:3]:
                 if a.source_document_id and a.source_document_id in doc_map:
                     cite_doc(doc_map[a.source_document_id], f"Allergy: {a.substance}")
@@ -468,7 +491,12 @@ def answer_patient_question(
                     line += f" — Follow-up: {fu}"
                 lines.append(line)
                 cite_doc(d, sanitize_untrusted_text(d.extracted_summary or d.extracted_text or d.title))
-            ans = "Summary of your recent authorized hospital records and documents:\n" + "\n".join(lines)
+            intro = {
+                "en": "Summary of your recent authorized hospital records and documents:\n",
+                "hi": "आपके हालिया अधिकृत अस्पताल रिकॉर्ड और दस्तावेज़ों का सारांश:\n",
+                "te": "మీ ఇటీవలి అధికార ఆసుపత్రి రికార్డులు మరియు పత్రాల సారాంశం:\n",
+            }[lang]
+            ans = intro + "\n".join(lines)
     elif any(k in q_low for k in ["consultation", "take", "next", "prepare", "bring"]):
         recent = sorted(documents, key=lambda x: x.document_date or x.created_at.date(), reverse=True)[:4]
         ans = (
